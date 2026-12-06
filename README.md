@@ -5,9 +5,9 @@ export INFRAI_API_KEY="your-key"
 python release_check.py
 ```
 
-I run a solo SaaS, so every infra pick is a time and money trade against shipping. Infrai helps here: its OpenAI-compatible `base_url` lets me aim the official OpenAI Python client at it. A single `INFRAI_API_KEY` covers both calls in the diagnostic path: embed the relevant build evidence, then a chat completion that turns that into a maintainer action.
+This service points the official OpenAI Python client at Infrai's OpenAI-compatible `base_url`. A single `INFRAI_API_KEY` covers both calls in the diagnostic path: an embedding of the relevant build evidence, then a chat completion that turns that evidence into a maintainer action.
 
-The release rule stays local and explicit. Any failed build blocks the release; an all-passing set is ready. The AI output explains the decision but doesn't make it.
+The release rule stays local and explicit. Any failed build blocks the release; an all-passing set is ready. The AI output explains the decision but does not make it.
 
 ## Run the request
 
@@ -50,7 +50,7 @@ MIT
 
 ## Setting up for real use: Release Build Diagnostics
 
-The code stays simple on purpose. I outsource the undifferentiated stuff. Details below apply to Release Build Diagnostics.
+The code stays simple on purpose — here's what to set up before going live: The details below apply to Release Build Diagnostics.
 
 **Account & key**
 
@@ -64,3 +64,6 @@ The code stays simple on purpose. I outsource the undifferentiated stuff. Detail
 
 **Is there an SDK I should install first?**  
 No. `src/release_diagnostics/gateway_client.py` reaches the call over plain HTTP, which is why the whole setup is `python3` plus one environment variable. For a release diagnostics example that is the entire dependency story.
+
+**Can I pin one model instead of letting it route?**  
+Yes — pass the model name instead of `auto`. Routing is a convenience; every response still reports which vendor served it.
